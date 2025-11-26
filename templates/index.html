@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fake News Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body class="dark-mode">
+  <div class="container">
+    <button id="toggleTheme" onclick="toggleTheme()" class="theme-toggle">☀ Light Mode</button>
+
+    <h1>📰 Fake News Detector (DistilBERT)</h1>
+    <p class="sub">Paste your news text below to predict its authenticity.</p>
+
+    <div class="row">
+      <div class="left">
+        <label for="newsInput">Text:</label>
+        <textarea id="newsInput" placeholder="e.g. The moon landing was staged by the government."></textarea>
+
+        <div class="btn-group">
+          <button class="clear-btn" onclick="clearInput()">Clear</button>
+          <button class="submit-btn" onclick="submitText()">Submit</button>
+          <button class="mic-btn" onclick="voiceInput()">🎤 Speak</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <label>Prediction Output:</label>
+        <div class="results-box">
+          <p id="predResult">Prediction: —</p>
+          <p id="confScore">Confidence: —</p>
+          <canvas id="confidenceChart" width="150" height="150" style="margin-top: 10px;"></canvas>
+          <p id="topicResult" style="margin-top: 10px; font-weight: bold; color: #4dd0e1;">Topic: —</p>
+          <button id="googleBtn" style="display: none; margin-top: 10px;" onclick="googleSearch()">🔎 Search on Google</button>
+        </div>
+        <button class="flag-btn" onclick="flagNews()">🚩 Flag</button>
+      </div>
+    </div>
+
+    <!-- 🔥 Logs + Download -->
+    <hr style="margin: 30px 0;">
+    <h3>📜 Recent Predictions Log</h3>
+    <ul id="logsBox" class="results-box" style="margin-bottom: 10px;"></ul>
+    <div style="display: flex; gap: 10px;">
+      <button onclick="clearLogs()">🧹 Clear Log</button>
+      <button onclick="downloadReport()">📥 Download CSV</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Fake News Detector | Powered by DistilBERT
+  </footer>
+
+  <script src="static/script.js"></script>
+</body>
+</html>
